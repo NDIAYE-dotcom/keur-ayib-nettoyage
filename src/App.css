@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+:root {
+  --brand-dark: #0f3d3e;
+  --brand-accent: #00c853;
+  --brand-accent-2: #0be06b;
+  --text-main: #1d2727;
+  --text-muted: #4f6262;
+  --surface: #ffffff;
+  --surface-soft: #f5faf7;
+  --radius-sm: 0.8rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.45rem;
+  --shadow-soft: 0 14px 26px rgba(8, 35, 36, 0.09);
+  --font-main: 'Manrope', sans-serif;
+  --font-title: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 12% -4%, rgba(0, 200, 83, 0.08), transparent 32%),
+    radial-gradient(circle at 86% 8%, rgba(15, 61, 62, 0.08), transparent 28%),
+    #ffffff;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: min(1120px, 92vw);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--brand-dark);
+  background: rgba(0, 200, 83, 0.13);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.74rem 1.2rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand-accent));
+  box-shadow: 0 12px 24px rgba(9, 63, 51, 0.26);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0d3536, var(--brand-accent-2));
+}
+
+.btn-outline {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(3px);
+}
+
+.btn-outline:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.whatsapp-card {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 160;
+  min-width: 220px;
+  max-width: min(90vw, 260px);
+  padding: 0.75rem;
+  border-radius: 0.95rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 61, 62, 0.14);
+  box-shadow: 0 12px 30px rgba(8, 30, 31, 0.18);
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.whatsapp-card.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.whatsapp-card p {
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.whatsapp-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #119f4d, #00c853);
+}
+
+.whatsapp-btn svg {
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(1120px, 90vw);
+  }
+
+  .whatsapp-card {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    min-width: 200px;
+  }
+}
